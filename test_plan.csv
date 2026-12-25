@@ -1,0 +1,12 @@
+Test ID,Test level,Input/condition,Expected result,Observed result,Status,Notes
+T01,Unit,Exact duplicate transaction row,Duplicate counted and one copy removed,1 duplicate removed in controlled fixture,PASS,Controlled synthetic DataFrame
+T02,Unit,Non-numeric unit price,Value coerced to missing and excluded from valid sales,Invalid-price row excluded,PASS,Controlled synthetic DataFrame
+T03,Negative,Missing input path,FileNotFoundError raised,FileNotFoundError raised,PASS,Controlled filesystem test
+T04,Negative,Unsupported .csv input extension,ValueError raised,ValueError raised,PASS,Controlled filesystem test
+T05,Unit,Ordinary sale + cancellation + invalid date + negative quantity,Only positive valid sale rows enter sales; cancellation separated,2 positive sales and 1 cancellation in fixture; 1 negative-quantity adjustment counted,PASS,Controlled synthetic DataFrame
+T06,Unit,Known quantities and prices,Revenue equals sum(quantity * price),Total revenue 25.00 in fixture,PASS,Controlled synthetic DataFrame
+T07,Integration,Write sales DataFrame to SQLite and query it,SQLite row count and revenue reconcile with Python,2 rows and revenue 25.00; matched Python result,PASS,Controlled synthetic DataFrame
+T08,Integration,Run analysis functions and write outputs,Summary JSON and hypothesis-test JSON are created and parse correctly,Files created; summary reports 2 sales rows,PASS,Controlled synthetic DataFrame
+T09,Unit,Single identified customer in RFM,Small-sample scoring completes without qcut failure; midpoint score used,One customer produced R=3 F=3 M=3,PASS,Controlled synthetic DataFrame
+T10,End-to-end,Two-sheet synthetic Excel workbook (15 source rows),Load both sheets, clean, aggregate, and create output artifacts,15 rows read; 13 valid positive sales; 1 cancellation; 1 invalid-date row excluded; synthetic total revenue 290.00,PASS,Synthetic fixture only; not the official UCI dataset
+T11,Acceptance,Official UCI Online Retail II workbook,Full real-dataset results, charts and measured audit available,Not run: official workbook not supplied,NOT RUN,Must be completed by student after downloading source workbook
