@@ -1,0 +1,15 @@
+flowchart TD
+    A[UCI Excel workbook] --> B[Python: load_workbook]
+    B --> C{Schema valid?}
+    C -- No --> X[Log error and stop]
+    C -- Yes --> D[Python/pandas: clean and validate]
+    D --> E[Separate cancellations and positive sales]
+    E --> F[SQLite database]
+    F --> G[SQL GROUP BY: month, product, country]
+    G --> H[Python/pandas: RFM and invoice values]
+    H --> I[SciPy: Mann-Whitney U]
+    G --> J[CSV tables]
+    H --> J
+    I --> K[JSON summary and test result]
+    J --> L[PNG charts and management evidence]
+    K --> L

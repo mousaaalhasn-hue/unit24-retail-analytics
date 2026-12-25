@@ -1,0 +1,14 @@
+Criterion,Requirement,Where addressed,Evidence still required
+P1,Investigate functions of a data analysis language,Sections 2.2 and 2.4,Verify citations and adapt explanation
+P2,Proposal including dataset methods and outcomes,Sections 2.1 2.5 2.6,Run dataset and insert measured findings
+P3,Design tool for specific analysis,Sections 2.8 to 2.10,Add diagram screenshots if required by tutor
+P4,Detailed test plan with expected outcomes,Sections 2.11 and Appendix C,Test plan and observed synthetic test outcomes included; complete official dataset acceptance test
+M1,Examine interaction of general and analysis languages,Sections 2.7,Review and explain code in own words
+M2,Apply code from both languages in design,Section 2.12 and source code,Insert code screenshots
+D1,Analyse run-time linking and direct data object manipulation,Section 2.7,Add further evaluation if tutor expects
+P5,Build tool according to design,Source package src/retail_analysis.py,Code compiles and synthetic end-to-end pipeline runs; run against original dataset
+M3,Modify program to include both languages,Section 3.3 and source code,Demonstrate SQL and Python interaction
+P6,Implement detailed test plan,Section 3.7 and tests/,9 unit/integration tests passed on controlled fixtures; official UCI acceptance test outstanding
+P7,Present results on chosen dataset,Sections 3.4 to 3.6 and outputs/,Official UCI dataset results still required; synthetic outputs are only pipeline evidence
+M4,Review outcomes using tool and testing,Sections 3.7 to 3.10,Review includes controlled test evidence; strengthen with official dataset results
+D2,Analyse quality of output and improvements,Sections 3.10 to 3.11,Quality analysis included; update with official dataset audit and findings
